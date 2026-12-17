@@ -17,8 +17,12 @@ export function auctioneerRendered(itemPile) {
 }
 
 export function getActiveApps(id, single = false) {
-	const apps = Object.values(ui.windows).filter(app => {
-		return app.id.startsWith(id) && app._state > foundry.appv1.api.Application.RENDER_STATES.CLOSED;
+	const states = foundry.applications.api.ApplicationV2.RENDER_STATES;
+	const apps = [
+		...Object.values(ui.windows),
+		...foundry.applications.instances.values()
+	].filter(app => {
+		return app.id?.startsWith(id) && (app.state ?? app._state) > states.CLOSED;
 	});
 	if (single) {
 		return apps?.[0] ?? false;

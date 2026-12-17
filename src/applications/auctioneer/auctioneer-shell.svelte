@@ -1,15 +1,12 @@
 <script>
 
-	import { ApplicationShell } from "#runtime/svelte/component/application";
-	import { getContext, onDestroy, setContext } from 'svelte';
+	import { onDestroy, setContext } from 'svelte';
 	import { createStore } from "./auctioneer-store.js";
 	import Tabs from "./Tabs.svelte";
 	import BottomBar from "~/applications/auctioneer/Components/BottomBar.svelte";
 	import NoAccess from "~/applications/auctioneer/Components/NoAccess.svelte";
 
-	export let elementRoot;
-
-	const { application } = getContext('#external');
+	export let application;
 
 	const { auctioneer } = application.options;
 
@@ -32,16 +29,12 @@
 
 <svelte:options accessors={true}/>
 
-<ApplicationShell bind:elementRoot>
+<div class="main" on:drop={dropData}>
 
-	<div class="main" on:drop={dropData}>
+	<svelte:component this={component}/>
 
-		<svelte:component this={component}/>
+	<BottomBar/>
 
-		<BottomBar/>
+</div>
 
-	</div>
-
-	<Tabs/>
-
-</ApplicationShell>
+<Tabs/>

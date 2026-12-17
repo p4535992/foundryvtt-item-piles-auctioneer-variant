@@ -32,19 +32,14 @@
 
 .item-piles-auctioneer {
   padding: 0.15rem;
-  --tjs-app-overflow: visible;
 
-  // The shell of the runtime clips the window with "contain: layout style paint", which cuts off
-  // the actor dropdown that opens below the window; the overflow above already allows it.
-  &.window-app.sheet {
-    contain: layout style;
-  }
-
-  &.sheet {
+  // The actor dropdown opens below the window, so the window must not clip its overflow.
+  &.item-piles-auctioneer-app {
     max-width: 1000px;
     max-height: var(--item-piles-auctioneer-ui-height);
     min-width: 1000px;
     min-height: var(--item-piles-auctioneer-ui-height);
+    overflow: visible;
   }
 
   &.dialog .dialog-content {

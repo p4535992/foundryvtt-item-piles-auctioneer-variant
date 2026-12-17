@@ -45,7 +45,7 @@ The screenshots come from Foundry VTT 14 with the dnd5e system and Item Piles: D
 
 ## Compatibility
 
-- Foundry VTT v13 and v14 (verified on 14.371).
+- Foundry VTT v14 (verified on 14.371).
 - Requires [Item Piles](https://foundryvtt.com/packages/item-piles) 3.0.10 or newer.
 
-The auctioneer window is still a legacy Application V1 application. Foundry deprecated that framework in v13 and will remove it in v16, so the window works on v14 but the interface will have to move to Application V2 before v16.
+The auctioneer window is built on Foundry's Application V2 framework.
